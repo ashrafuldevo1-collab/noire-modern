@@ -1,0 +1,287 @@
+// NOIRÉ — Modern Dining | Prisma schema
+// Database: SQLite (dev) — swappable to PostgreSQL for production
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============ ADMIN & AUTH ============
+
+model AdminUser {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String
+  name         String
+  role         String       @default("ADMIN") // ADMIN | SUPER_ADMIN
+  isActive     Boolean      @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  activityLogs ActivityLog[]
+}
+
+// ============ CUSTOMERS ============
+
+model Customer {
+  id           String        @id @default(cuid())
+  name         String
+  phone        String        @unique
+  email        String?
+  address      String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  orders       Order[]
+  reservations Reservation[]
+  reviews      Review[]
+
+  @@index([phone])
+  @@index([email])
+}
+
+// ============ MENU ============
+
+model Category {
+  id             String     @id @default(cuid())
+  nameEn         String
+  nameBn         String
+  slug           String     @unique
+  descriptionEn  String?
+  descriptionBn  String?
+  image          String?
+  sortOrder      Int        @default(0)
+  isActive       Boolean    @default(true)
+  items          MenuItem[]
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([isActive])
+}
+
+model MenuItem {
+  id             String      @id @default(cuid())
+  nameEn         String
+  nameBn         String
+  descriptionEn  String
+  descriptionBn  String
+  price          Float
+  discountedPrice Float?
+  image          String
+  categoryId     String
+  category       Category    @relation(fields: [categoryId], references: [id])
+  isAvailable    Boolean     @default(true)
+  isFeatured     Boolean     @default(false)
+  isPopular      Boolean     @default(false)
+  isChefsSpecial Boolean     @default(false)
+  prepTime       Int         @default(20) // minutes
+  calories       Int?
+  ingredientsEn  String?
+  ingredientsBn  String?
+  tags           String?     // JSON string array
+  sortOrder      Int         @default(0)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  orderItems     OrderItem[]
+  reviews        Review[]
+
+  @@index([categoryId])
+  @@index([isFeatured])
+  @@index([isPopular])
+}
+
+// ============ ORDERS ============
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+  customerId      String?
+  customer        Customer?   @relation(fields: [customerId], references: [id])
+  customerName    String
+  customerPhone   String
+  customerEmail   String?
+  deliveryAddress String
+  notes           String?
+  subtotal        Float
+  deliveryFee     Float       @default(0)
+  discount        Float       @default(0)
+  total           Float
+  paymentMethod   String      @default("COD") // COD | ONLINE
+  paymentStatus   String      @default("PENDING") // PENDING | PAID | FAILED
+  status          String      @default("PENDING") // PENDING | CONFIRMED | PREPARING | READY | DELIVERED | CANCELLED
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([customerPhone])
+}
+
+model OrderItem {
+  id         String   @id @default(cuid())
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId String
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+  nameEn     String
+  nameBn     String
+  image      String?
+  price      Float
+  quantity   Int
+
+  @@index([orderId])
+}
+
+// ============ RESERVATIONS & TABLES ============
+
+model Reservation {
+  id               String    @id @default(cuid())
+  reservationNumber String   @unique
+  customerId       String?
+  customer         Customer? @relation(fields: [customerId], references: [id])
+  name             String
+  phone            String
+  email            String?
+  date             String // YYYY-MM-DD
+  time             String // HH:MM
+  guests           Int
+  tableId          String?
+  table            Table?    @relation(fields: [tableId], references: [id])
+  specialRequests  String?
+  status           String    @default("PENDING") // PENDING | CONFIRMED | REJECTED | CANCELLED | COMPLETED
+  adminNote        String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([date, time])
+  @@index([status])
+}
+
+model Table {
+  id           String        @id @default(cuid())
+  name         String
+  capacity     Int
+  location     String? // Window | Terrace | Main Hall | Private
+  isActive     Boolean       @default(true)
+  reservations Reservation[]
+
+  @@index([isActive])
+}
+
+// ============ REVIEWS ============
+
+model Review {
+  id         String    @id @default(cuid())
+  customerName String
+  email      String?
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id])
+  rating     Int // 1-5
+  title      String?
+  comment    String
+  menuItemId String?
+  menuItem   MenuItem? @relation(fields: [menuItemId], references: [id])
+  isApproved Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+
+  @@index([isApproved])
+  @@index([createdAt])
+}
+
+// ============ OFFERS ============
+
+model Offer {
+  id               String    @id @default(cuid())
+  titleEn          String
+  titleBn          String
+  descriptionEn    String
+  descriptionBn    String
+  discountPercent  Int?
+  promoTextEn      String?
+  promoTextBn      String?
+  code             String?
+  image            String?
+  validFrom        DateTime?
+  validUntil       DateTime?
+  isActive         Boolean   @default(true)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([isActive])
+}
+
+// ============ GALLERY ============
+
+model Gallery {
+  id        String  @id @default(cuid())
+  titleEn   String
+  titleBn   String
+  image     String
+  category  String  @default("interior") // interior | food | events | team
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([isActive])
+}
+
+// ============ WEBSITE SETTINGS (singleton) ============
+
+model WebsiteSettings {
+  id                   String  @id @default("main")
+  siteNameEn           String  @default("NOIRÉ")
+  siteNameBn           String  @default("নোয়ারে")
+  taglineEn            String  @default("Modern Dining")
+  taglineBn            String  @default("আধুনিক ডাইনিং")
+  logoUrl              String?
+  faviconUrl           String?
+  phone                String  @default("+880 1700-000000")
+  email                String  @default("hello@noire-dining.com")
+  addressEn            String  @default("House 42, Road 11, Banani, Dhaka 1213, Bangladesh")
+  addressBn            String  @default("বাড়ি ৪২, রোড ১১, বনানী, ঢাকা ১২১৩, বাংলাদেশ")
+  mapEmbedUrl          String?
+  openingHours         String  @default("{}") // JSON
+  socialFacebook       String?
+  socialInstagram      String?
+  socialTwitter        String?
+  socialYoutube        String?
+  heroTitleEn          String  @default("A Symphony of Taste & Elegance")
+  heroTitleBn          String  @default("স্বাদ ও কমনীয়তার সমন্বয়")
+  heroSubtitleEn       String  @default("Where culinary artistry meets timeless sophistication")
+  heroSubtitleBn       String  @default("যেখানে রন্ধনশিল্প মিশেছে কালজয়ী কমনীয়তার সাথে")
+  heroImage            String  @default("/images/hero.jpg")
+  aboutTitleEn         String  @default("The Art of Modern Dining")
+  aboutTitleBn         String  @default("আধুনিক ডাইনিংয়ের শিল্প")
+  aboutTextEn          String  @default("Established in 2015, NOIRÉ redefines luxury dining...")
+  aboutTextBn          String  @default("২০১৫ সালে প্রতিষ্ঠিত, নোয়ারে বিলাসবহুল ডাইনিংয়ের সংজ্ঞা নতুন করে লেখে...")
+  aboutImage           String?
+  seoTitleEn           String  @default("NOIRÉ — Modern Dining | Premium Restaurant in Dhaka")
+  seoTitleBn           String  @default("নোয়ারে — আধুনিক ডাইনিং | ঢাকার প্রিমিয়াম রেস্তোরাঁ")
+  seoDescriptionEn     String  @default("Experience culinary excellence at NOIRÉ. Fine dining, curated wines, and unforgettable ambiance in the heart of Dhaka.")
+  seoDescriptionBn     String  @default("নোয়ারে-তে রন্ধনশিল্পের শ্রেষ্ঠ অভিজ্ঞতা নিন। ফাইন ডাইনিং, নির্বাচিত ওয়াইন এবং অবিস্মরণীয় পরিবেশ।")
+  currency             String  @default("BDT")
+  currencySymbol       String  @default("৳")
+  deliveryFee          Float   @default(80)
+  taxPercent           Float   @default(0)
+  onlinePaymentEnabled Boolean @default(false)
+  reservationSlotMinutes Int   @default(60)
+  updatedAt            DateTime @updatedAt
+}
+
+// ============ ACTIVITY LOGS ============
+
+model ActivityLog {
+  id         String     @id @default(cuid())
+  adminId    String?
+  adminEmail String?
+  action     String // e.g. LOGIN, CREATE_MENU_ITEM, UPDATE_ORDER_STATUS
+  details    String?
+  createdAt  DateTime   @default(now())
+  admin      AdminUser? @relation(fields: [adminId], references: [id])
+
+  @@index([createdAt])
+}

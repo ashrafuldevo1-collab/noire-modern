@@ -1,0 +1,207 @@
+// NOIRÉ — Commerce translations (menu, food details, offers, reviews, reservation, ordering).
+// Every key must exist in BOTH languages. Page-agnostic keys live in base.ts.
+
+export const commerceDict: Record<string, { en: string; bn: string }> = {
+  // ================= MENU =================
+  "menu.hero.title": { en: "Our Menu", bn: "আমাদের মেনু" },
+  "menu.hero.subtitle": {
+    en: "A curated journey of flavour — every plate crafted from seasonal ingredients with quiet, unhurried precision.",
+    bn: "স্বাদের এক নির্বাচিত যাত্রা — মৌসুমি উপকরণে নিখুঁত যত্নে তৈরি প্রতিটি পদ।",
+  },
+  "menu.filters.all": { en: "All", bn: "সব" },
+  "menu.filters.label": { en: "Filter dishes by category", bn: "ক্যাটাগরি অনুযায়ী পদ দেখুন" },
+  "menu.searchPlaceholder": { en: "Search dishes…", bn: "পদের নাম লিখুন…" },
+  "menu.resultsCount": { en: "dishes", bn: "টি পদ" },
+  "menu.empty.title": { en: "No dishes found", bn: "কোনো পদ পাওয়া যায়নি" },
+  "menu.empty.desc": {
+    en: "Try a different keyword or browse another category.",
+    bn: "অন্য কোনো শব্দ দিয়ে খুঁজুন অথবা ভিন্ন ক্যাটাগরি দেখুন।",
+  },
+  "menu.clearFilters": { en: "Clear Filters", bn: "ফিল্টার সরান" },
+  "menu.page": { en: "Page", bn: "পৃষ্ঠা" },
+
+  // ================= FOOD DETAILS =================
+  "food.ingredients": { en: "Ingredients", bn: "উপকরণ" },
+  "food.meta.prep": { en: "Prep time", bn: "প্রস্তুতির সময়" },
+  "food.meta.calories": { en: "Calories", bn: "ক্যালোরি" },
+  "food.meta.chefSpecial": { en: "Chef's Special", bn: "শেফের বিশেষ" },
+  "food.quantity": { en: "Quantity", bn: "পরিমাণ" },
+  "food.qtyDecrease": { en: "Decrease quantity", bn: "পরিমাণ কমান" },
+  "food.qtyIncrease": { en: "Increase quantity", bn: "পরিমাণ বাড়ান" },
+  "food.addedToast": { en: "Added to cart", bn: "কার্টে যোগ হয়েছে" },
+  "food.reviewsTitle": { en: "Guest Reviews", bn: "গেস্ট রিভিউ" },
+  "food.avgRating": { en: "Average rating", bn: "গড় রেটিং" },
+  "food.ratingsCount": { en: "ratings", bn: "টি রেটিং" },
+  "food.noReviews": { en: "No reviews yet for this dish.", bn: "এই পদের জন্য এখনো কোনো রিভিউ নেই।" },
+  "food.related": { en: "You May Also Like", bn: "এগুলোও ভালো লাগতে পারে" },
+  "food.backToMenu": { en: "Back to Menu", bn: "মেনুতে ফিরুন" },
+  "food.notFound.title": { en: "Dish not found", bn: "পদটি খুঁজে পাওয়া যায়নি" },
+  "food.notFound.desc": {
+    en: "This dish may have been removed from the menu or the link is incorrect.",
+    bn: "এই পদটি হয়তো মেনু থেকে সরিয়ে নেওয়া হয়েছে অথবা লিংকটি ভুল।",
+  },
+
+  // ================= OFFERS =================
+  "offers.hero.title": { en: "Special Offers", bn: "বিশেষ অফার" },
+  "offers.hero.subtitle": {
+    en: "Limited-time indulgences from our kitchen — reserve your moment before it passes.",
+    bn: "আমাদের রান্নাঘর থেকে সীমিত সময়ের বিশেষ আয়োজন — সুযোগ থাকতেই বুক করে নিন।",
+  },
+  "offers.browseMenu": { en: "Browse Menu", bn: "মেনু দেখুন" },
+  "offers.promoCode": { en: "Promo Code", bn: "প্রমো কোড" },
+  "offers.copy": { en: "Copy promo code", bn: "প্রমো কোড কপি করুন" },
+  "offers.copied": { en: "Promo code copied to clipboard", bn: "প্রমো কোড কপি হয়ে গেছে" },
+  "offers.copyFailed": { en: "Could not copy the code", bn: "কোডটি কপি করা যায়নি" },
+  "offers.validFrom": { en: "Valid from", bn: "চালু হবে" },
+  "offers.validUntil": { en: "Valid until", bn: "চলবে" },
+  "offers.empty.title": { en: "No active offers right now", bn: "এই মুহূর্তে কোনো সক্রিয় অফার নেই" },
+  "offers.empty.desc": {
+    en: "New experiences are always brewing — check back soon.",
+    bn: "নতুন আয়োজন নিয়ে আমরা ব্যস্ত — শীঘ্রই আবার দেখুন।",
+  },
+  "offers.note": {
+    en: "Offers are subject to availability and cannot be combined with other promotions. NOIRÉ reserves the right to amend or withdraw any offer at any time.",
+    bn: "অফারগুলো আসন ও স্টক থাকার উপর নির্ভরশীল এবং অন্য কোনো প্রমোশনের সাথে একসাথে প্রযোজ্য নয়। নোয়ারে যেকোনো সময় অফার পরিবর্তন বা প্রত্যাহারের অধিকার সংরক্ষণ করে।",
+  },
+
+  // ================= REVIEWS =================
+  "reviews.hero.title": { en: "Guest Reviews", bn: "গেস্ট রিভিউ" },
+  "reviews.hero.subtitle": {
+    en: "Honest words from the tables of NOIRÉ.",
+    bn: "নোয়ারের টেবিল থেকে অতিথিদের অকপট মতামত।",
+  },
+  "reviews.summaryTitle": { en: "Overall Rating", bn: "সামগ্রিক রেটিং" },
+  "reviews.basedOnCount": { en: "verified reviews", bn: "টি যাচাইকৃত রিভিউ" },
+  "reviews.distribution": { en: "Rating Breakdown", bn: "রেটিং বিভাজন" },
+  "reviews.write": { en: "Write a Review", bn: "রিভিউ লিখুন" },
+  "reviews.form.name": { en: "Your Name", bn: "আপনার নাম" },
+  "reviews.form.namePlaceholder": { en: "How should we address you?", bn: "আমরা কীভাবে আপনাকে সম্বোধন করব?" },
+  "reviews.form.email": { en: "Email", bn: "ইমেইল" },
+  "reviews.form.rating": { en: "Your Rating", bn: "আপনার রেটিং" },
+  "reviews.form.selectRating": { en: "Please select a rating", bn: "অনুগ্রহ করে রেটিং নির্বাচন করুন" },
+  "reviews.form.title": { en: "Review Title", bn: "রিভিউর শিরোনাম" },
+  "reviews.form.titlePlaceholder": { en: "A few words (optional)", bn: "সংক্ষেপে লিখুন (ঐচ্ছিক)" },
+  "reviews.form.comment": { en: "Your Review", bn: "আপনার রিভিউ" },
+  "reviews.form.commentPlaceholder": {
+    en: "Tell us about the food, the service, the ambience…",
+    bn: "খাবার, পরিষেবা ও পরিবেশ নিয়ে লিখুন…",
+  },
+  "reviews.form.submit": { en: "Submit Review", bn: "রিভিউ জমা দিন" },
+  "reviews.starsAria": { en: "star rating", bn: "স্টার রেটিং" },
+  "reviews.submit.success": {
+    en: "Thank you! Your review has been submitted for moderation.",
+    bn: "ধন্যবাদ! আপনার রিভিউ পর্যালোচনার জন্য জমা হয়েছে।",
+  },
+  "reviews.submit.failed": { en: "Could not submit your review", bn: "আপনার রিভিউ জমা হয়নি" },
+  "reviews.moderationNote": {
+    en: "All reviews are moderated before appearing on the site.",
+    bn: "সাইটে প্রকাশের আগে প্রতিটি রিভিউ পর্যালোচনা করা হয়।",
+  },
+  "reviews.empty.title": { en: "No reviews yet", bn: "এখনো কোনো রিভিউ নেই" },
+  "reviews.empty.desc": {
+    en: "Be the first to share your NOIRÉ experience.",
+    bn: "নোয়ারের অভিজ্ঞতা শেয়ার করতে আপনিই হোন প্রথম।",
+  },
+  "reviews.viewDish": { en: "View dish", bn: "পদটি দেখুন" },
+
+  // ================= RESERVATION =================
+  "reservation.hero.title": { en: "Reserve Your Table", bn: "টেবিল সংরক্ষণ করুন" },
+  "reservation.hero.subtitle": {
+    en: "An evening curated for you — choose your moment and we take care of the rest.",
+    bn: "আপনার জন্য সাজানো এক বিশেষ সন্ধ্যা — সময় বেছে নিন, বাকিটা আমরা দেখব।",
+  },
+  "reservation.pickDate": { en: "Choose a Date", bn: "তারিখ বেছে নিন" },
+  "reservation.pickTime": { en: "Available Times", bn: "খালি সময়" },
+  "reservation.pickGuests": { en: "Number of Guests", bn: "অতিথির সংখ্যা" },
+  "reservation.yourDetails": { en: "Your Details", bn: "আপনার তথ্য" },
+  "reservation.closed": {
+    en: "We are closed on the selected date. Please pick another day.",
+    bn: "নির্বাচিত তারিখে আমরা বন্ধ থাকি। অনুগ্রহ করে অন্য কোনো দিন বেছে নিন।",
+  },
+  "reservation.seatsLeft": { en: "left", bn: "বাকি" },
+  "reservation.noSlots": {
+    en: "No tables available for this date — please try another day.",
+    bn: "এই তারিখে কোনো টেবিল খালি নেই — অনুগ্রহ করে অন্য কোনো দিন চেষ্টা করুন।",
+  },
+  "reservation.timeRequired": { en: "Please select a time slot", bn: "অনুগ্রহ করে একটি সময় নির্বাচন করুন" },
+  "reservation.submit": { en: "Confirm Reservation", bn: "রিজার্ভেশন নিশ্চিত করুন" },
+  "reservation.submitting": { en: "Booking your table…", bn: "টেবিল বুক করা হচ্ছে…" },
+  "reservation.toastSuccess": {
+    en: "Reservation received — we will confirm shortly.",
+    bn: "রিজার্ভেশন গৃহীত হয়েছে — শীঘ্রই নিশ্চিত করা হবে।",
+  },
+  "reservation.toastFailed": { en: "Reservation could not be completed", bn: "রিজার্ভেশন সম্পন্ন করা যায়নি" },
+  "reservation.success.title": { en: "Reservation Received", bn: "রিজার্ভেশন গৃহীত হয়েছে" },
+  "reservation.success.number": { en: "Reservation Number", bn: "রিজার্ভেশন নম্বর" },
+  "reservation.success.note": {
+    en: "We will call you on your phone shortly to confirm the table.",
+    bn: "টেবিল নিশ্চিত করতে আমরা শীঘ্রই আপনার ফোনে কল করব।",
+  },
+  "reservation.success.makeAnother": { en: "Make Another Reservation", bn: "নতুন রিজার্ভেশন করুন" },
+  "reservation.success.orderOnline": { en: "Order Online", bn: "অনলাইন অর্ডার করুন" },
+  "reservation.info.title": { en: "Why Reserve With Us", bn: "কেন আমাদের সাথে বুক করবেন" },
+  "reservation.info.point1": {
+    en: "Guaranteed seating at your preferred time",
+    bn: "আপনার পছন্দের সময়ে নিশ্চিত আসন",
+  },
+  "reservation.info.point2": {
+    en: "Chef-curated tasting experiences on request",
+    bn: "অনুরোধে শেফের সাজানো টেস্টিং মেনু",
+  },
+  "reservation.info.point3": {
+    en: "Celebrations, private dining and special occasions",
+    bn: "উদযাপন, প্রাইভেট ডাইনিং ও বিশেষ আয়োজন",
+  },
+  "reservation.info.call": { en: "Prefer to call?", bn: "ফোন করতে চান?" },
+  "reservation.info.hours": { en: "Opening Hours", bn: "খোলার সময়" },
+
+  // ================= ORDERING =================
+  "order.hero.title": { en: "Order Online", bn: "অনলাইন অর্ডার" },
+  "order.hero.subtitle": {
+    en: "NOIRÉ at your doorstep — crafted, packed and delivered with care.",
+    bn: "নোয়ারে এখন আপনার দরজায় — যত্নে তৈরি, প্যাক ও ডেলিভারি।",
+  },
+  "order.cartTab": { en: "Cart & Checkout", bn: "কার্ট ও চেকআউট" },
+  "order.trackTab": { en: "Track Order", bn: "অর্ডার ট্র্যাক" },
+  "order.summary": { en: "Order Summary", bn: "অর্ডার সারসংক্ষেপ" },
+  "order.tax": { en: "VAT & Tax", bn: "ভ্যাট ও কর" },
+  "order.freeDeliveryHint": { en: "You have unlocked free delivery!", bn: "আপনি ফ্রি ডেলিভারি পেয়ে গেছেন!" },
+  "order.checkout": { en: "Checkout Details", bn: "চেকআউট তথ্য" },
+  "order.payment": { en: "Payment Method", bn: "পেমেন্ট পদ্ধতি" },
+  "order.payment.codDesc": { en: "Pay in cash when your order arrives.", bn: "অর্ডার পৌঁছালে ক্যাশে পরিশোধ করুন।" },
+  "order.payment.onlineDesc": { en: "Pay securely by card or mobile wallet.", bn: "কার্ড বা মোবাইল ওয়ালেটে নিরাপদে পরিশোধ করুন।" },
+  "order.payment.onlineDisabled": { en: "Online payment will be available soon.", bn: "অনলাইন পেমেন্ট শীঘ্রই চালু হবে।" },
+  "order.payment.securityNote": {
+    en: "You are only charged after secure gateway verification.",
+    bn: "সিকিউর গেটওয়ে যাচাই সম্পন্ন হলেই কেবল পেমেন্ট নেওয়া হবে।",
+  },
+  "order.addressRequired": {
+    en: "Please enter a delivery address (at least 10 characters)",
+    bn: "অনুগ্রহ করে ডেলিভারি ঠিকানা লিখুন (কমপক্ষে ১০ অক্ষর)",
+  },
+  "order.placeOrder": { en: "Place Order", bn: "অর্ডার সম্পন্ন করুন" },
+  "order.placing": { en: "Placing your order…", bn: "অর্ডার করা হচ্ছে…" },
+  "order.toastSuccess": { en: "Order placed successfully!", bn: "অর্ডার সফলভাবে সম্পন্ন হয়েছে!" },
+  "order.toastFailed": { en: "Order could not be placed", bn: "অর্ডার করা যায়নি" },
+  "order.success.title": { en: "Thank You — Order Confirmed", bn: "ধন্যবাদ — অর্ডার নিশ্চিত হয়েছে" },
+  "order.success.number": { en: "Order Number", bn: "অর্ডার নম্বর" },
+  "order.success.note": {
+    en: "Track your order below with the order number and your phone.",
+    bn: "নিচে অর্ডার নম্বর ও আপনার ফোন নম্বর দিয়ে অর্ডার ট্র্যাক করুন।",
+  },
+  "order.success.trackBtn": { en: "Track My Order", bn: "আমার অর্ডার ট্র্যাক করুন" },
+  "order.browseMenu": { en: "Browse Menu", bn: "মেনু দেখুন" },
+  "order.items": { en: "Items", bn: "পদসমূহ" },
+  "order.placedOn": { en: "Placed on", bn: "অর্ডারের সময়" },
+  "order.paymentStatus": { en: "Payment", bn: "পেমেন্ট" },
+  "order.cancelledNote": {
+    en: "This order was cancelled. Please contact us if you have any questions.",
+    bn: "এই অর্ডারটি বাতিল করা হয়েছে। কোনো প্রশ্ন থাকলে আমাদের সাথে যোগাযোগ করুন।",
+  },
+  "order.trackFailed": { en: "Order tracking failed", bn: "অর্ডার ট্র্যাক করা যায়নি" },
+  "order.step.PENDING": { en: "We have received your order.", bn: "আমরা আপনার অর্ডার পেয়েছি।" },
+  "order.step.CONFIRMED": { en: "Our team has confirmed your order.", bn: "আমাদের টিম আপনার অর্ডার নিশ্চিত করেছে।" },
+  "order.step.PREPARING": { en: "Your dishes are being prepared with care.", bn: "আপনার পদগুলো যত্নে প্রস্তুত হচ্ছে।" },
+  "order.step.READY": { en: "Almost there — heading out for delivery.", bn: "প্রায় তৈরি — ডেলিভারির জন্য বের হচ্ছে।" },
+  "order.step.DELIVERED": { en: "Delivered — enjoy your meal!", bn: "ডেলিভারি সম্পন্ন — খাবার উপভোগ করুন!" },
+};
