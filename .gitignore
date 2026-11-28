@@ -58,3 +58,8 @@ server.log
 /tool-results
 /download
 /agent-ctx
+/.zscripts
+/Caddyfile
+/examples
+/mini-services
+/tests
