@@ -51,8 +51,24 @@ export async function POST(req: NextRequest) {
 
   const filename = `${Date.now()}-${randomUUID().slice(0, 8)}.${ext}`;
   const uploadDir = path.join(process.cwd(), "public", "uploads");
-  await fs.mkdir(uploadDir, { recursive: true });
-  await fs.writeFile(path.join(uploadDir, filename), buffer);
+  try {
+    await fs.mkdir(uploadDir, { recursive: true });
+    await fs.writeFile(path.join(uploadDir, filename), buffer);
+  } catch (err) {
+    const readOnly =
+      err instanceof Error &&
+      (err.message.includes("EROFS") ||
+        err.message.includes("read-only") ||
+        err.message.includes("EACCES") ||
+        err.message.includes("EPERM"));
+    if (readOnly) {
+      return jsonError(
+        "Image uploads require a persistent filesystem. This serverless demo deployment is read-only — configure Cloudinary/S3 (see .env.example) or run the app on a host with a writable disk to enable uploads.",
+        503
+      );
+    }
+    throw err;
+  }
 
   return jsonOk({ url: `/uploads/${filename}` }, 201);
 }
