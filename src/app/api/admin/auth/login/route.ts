@@ -1,6 +1,10 @@
 import { NextRequest } from "next/server";
 import { db } from "@/lib/db";
 import {
+  DB_NOT_CONFIGURED_MESSAGE,
+  isDbUnavailable,
+} from "@/lib/api-utils";
+import {
   createSessionToken,
   setSessionCookie,
   verifyPassword,
@@ -21,7 +25,15 @@ export async function POST(req: NextRequest) {
 
   const { email, password } = parsed.data;
 
-  const admin = await db.adminUser.findUnique({ where: { email: email.toLowerCase() } });
+  let admin;
+  try {
+    admin = await db.adminUser.findUnique({ where: { email: email.toLowerCase() } });
+  } catch (err) {
+    if (isDbUnavailable(err)) {
+      return jsonError(DB_NOT_CONFIGURED_MESSAGE, 503);
+    }
+    throw err;
+  }
   if (!admin || !admin.isActive) {
     return jsonError("Invalid email or password", 401);
   }

@@ -15,6 +15,32 @@ export function jsonOk(data: unknown, status: number = 200) {
 }
 
 /**
+ * Detects database connectivity/configuration failures (missing DATABASE_URL,
+ * unreachable server, missing SQLite file, etc.). Used by public routes to
+ * degrade gracefully to bundled demo content instead of a silent HTTP 500.
+ * Known-request errors (constraint violations, record-not-found, ...) do NOT
+ * match, so real data errors still surface.
+ */
+export function isDbUnavailable(err: unknown): boolean {
+  const name = err instanceof Error ? err.name : "";
+  const msg = err instanceof Error ? err.message : String(err);
+  const combined = `${name}: ${msg}`;
+  return (
+    /PrismaClientInitializationError/.test(combined) ||
+    /Environment variable not found: DATABASE_URL/.test(combined) ||
+    /Unable to open the database file/i.test(combined) ||
+    /Error code 14/i.test(combined) ||
+    /Can'?t reach database server/i.test(combined) ||
+    /does not exist in the current database/i.test(combined) ||
+    /P1001|P1002|P1003|P1017|P2021|P2022/.test(combined)
+  );
+}
+
+/** Standard, honest message for deployments without a configured database. */
+export const DB_NOT_CONFIGURED_MESSAGE =
+  "The database is not configured on this deployment, so this action is unavailable in demo mode. Browse the site freely — to enable saving, connect a hosted PostgreSQL database (DATABASE_URL) and run migrations + seed. See README for setup instructions.";
+
+/**
  * Parse & validate a JSON body with a zod schema.
  */
 export async function parseBody<T>(

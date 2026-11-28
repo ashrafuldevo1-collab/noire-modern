@@ -1,10 +1,19 @@
 import { db } from "@/lib/db";
-import { jsonOk } from "@/lib/api-utils";
+import { isDbUnavailable, jsonOk } from "@/lib/api-utils";
+import { DEMO_SETTINGS } from "@/lib/demo-data";
 
 export async function GET() {
-  let settings = await db.websiteSettings.findUnique({ where: { id: "main" } });
-  if (!settings) {
-    settings = await db.websiteSettings.create({ data: { id: "main" } });
+  try {
+    let settings = await db.websiteSettings.findUnique({ where: { id: "main" } });
+    if (!settings) {
+      settings = await db.websiteSettings.create({ data: { id: "main" } });
+    }
+    return jsonOk({ settings });
+  } catch (err) {
+    if (isDbUnavailable(err)) {
+      // No database on this deployment — serve bundled demo content.
+      return jsonOk({ settings: DEMO_SETTINGS });
+    }
+    throw err;
   }
-  return jsonOk({ settings });
 }

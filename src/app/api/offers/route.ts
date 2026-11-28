@@ -1,14 +1,22 @@
 import { db } from "@/lib/db";
-import { jsonOk } from "@/lib/api-utils";
+import { isDbUnavailable, jsonOk } from "@/lib/api-utils";
+import { demoOffers } from "@/lib/demo-data";
 
 export async function GET() {
-  const now = new Date();
-  const offers = await db.offer.findMany({
-    where: {
-      isActive: true,
-      OR: [{ validUntil: null }, { validUntil: { gte: now } }],
-    },
-    orderBy: { createdAt: "desc" },
-  });
-  return jsonOk({ offers });
+  try {
+    const now = new Date();
+    const offers = await db.offer.findMany({
+      where: {
+        isActive: true,
+        OR: [{ validUntil: null }, { validUntil: { gte: now } }],
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    return jsonOk({ offers });
+  } catch (err) {
+    if (isDbUnavailable(err)) {
+      return jsonOk({ offers: demoOffers() });
+    }
+    throw err;
+  }
 }
