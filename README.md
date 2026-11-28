@@ -72,6 +72,7 @@ src/lib/
   ├── store.ts              # Cart (zustand + localStorage)
   └── api-client.ts         # Typed API client for the whole app
 scripts/seed.ts             # Idempotent demo seeder (use --force to reseed content)
+scripts/prepare-build.ts    # Build-time DB creation + seed for serverless deploys
 ```
 
 ### Database models
@@ -107,6 +108,7 @@ bun run dev          # start dev server (port 3000)
 bun run lint         # eslint (clean: 0 problems)
 bun run db:push      # sync prisma schema to the database
 bun run db:generate  # regenerate prisma client
+bun run prepare-db   # create + seed the SQLite demo DB (same as build step)
 bun run scripts/seed.ts        # seed demo data (idempotent)
 bun run scripts/seed.ts --force # reseed menu/gallery/offers/reviews content
 ```
@@ -136,6 +138,15 @@ For production PostgreSQL use managed snapshots/PITR (e.g. Neon, Supabase, RDS).
 5. Seed once locally against the prod DB: `DATABASE_URL=<prod-url> bun run scripts/seed.ts`
 6. Deploy. After the first deploy, sign in at `#/admin` **and change the admin password** (or re-seed with a new `SEED_ADMIN_PASSWORD`).
 7. Image uploads write to the local filesystem — on serverless, connect Cloudinary/S3 (see `.env.example`) and swap the upload handler.
+
+### 🧪 Demo mode (no database configured)
+
+The default Vercel deploy (before a Postgres is attached) is **self-contained and fully browsable** — it does not break:
+
+- **Bundled demo database** — the `vercel-build` script creates + seeds `db/custom.db` at build time; `outputFileTracingIncludes` packs it into every API function, and `src/lib/db-url.ts` copies it to `/tmp` (writable) at runtime. All reads work with real data and real photography.
+- **API fallback** — even if the database still fails, every public read endpoint serves bundled demo content (`src/lib/demo-data.ts`), and the frontend settings hook falls back to bundled defaults (`src/lib/default-settings.ts`) so the hero imagery always renders.
+- **Honest limits** — serverless `/tmp` copies are per-instance: admin writes work but are ephemeral (reset on cold start), and image uploads return a clear 503 (read-only filesystem). Nothing pretends to persist.
+- **Go fully live** — attach a hosted PostgreSQL database (`DATABASE_URL`), switch the Prisma provider, run `db:push` + seed, and redeploy. All data then persists and the admin panel is production-grade.
 
 ---
 
@@ -208,6 +219,15 @@ bun run dev               # http://localhost:3000
 ## ☁️ Vercel-এ ডিপ্লয়
 
 প্রোডাকশনে SQLite-এর বদলে PostgreSQL ব্যবহার করুন: `prisma/schema.prisma`-তে `provider = "postgresql"` করুন → Vercel Postgres/Neon/Supabase URL দিয়ে `db:push` → একবার সিড করুন → ডিপ্লয়। বিস্তারিত ধাপ উপরের ইংরেজি অংশে।
+
+### 🧪 ডেমো মোড (ডাটাবেজ কনফিগার করা না থাকলে)
+
+ডিফল্ট Vercel ডিপ্লয় (Postgres যুক্ত করার আগে) **সম্পূর্ণ স্বয়ংসম্পূর্ণ এবং ব্রাউজযোগ্য** — ভেঙে পড়ে না:
+
+- **বান্ডেল করা ডেমো ডাটাবেজ** — `vercel-build` স্ক্রিপ্ট বিল্ডের সময় `db/custom.db` তৈরি + সিড করে; প্রতিটি API ফাংশনে প্যাক হয়ে রানটাইমে `/tmp`-তে কপি হয়। সব রিড রিয়েল ডেটা ও ছবি দেখায়।
+- **API ফলব্যাক** — ডাটাবেজ এমনকি ফেল করলেও সব পাবলিক রিড এন্ডপয়েন্ট বান্ডেল করা ডেমো কন্টেন্ট দেখায় (`src/lib/demo-data.ts`), ফ্রন্টএন্ড সেটিংস হুক বান্ডেল ডিফল্টে ফিরে যায় — হিরো ইমেজ সবসময় রেন্ডার হয়।
+- **সৎ সীমাবদ্ধতা** — সার্ভারলেস `/tmp` কপি প্রতি-ইনস্ট্যান্স: অ্যাডমিন রাইট কাজ করে কিন্তু ক্ষণস্থায়ী, এবং ইমেজ আপলোড স্পষ্ট 503 দেয় (রিড-অনলি ফাইলসিস্টেম)। কিছুই মিথ্যা করে না।
+- **সম্পূর্ণ লাইভ করতে** — হোস্টেড PostgreSQL (`DATABASE_URL`) যুক্ত করুন, Prisma প্রোভাইডার বদলান, `db:push` + সিড করুন, রিডিপ্লয় করুন।
 
 ---
 
